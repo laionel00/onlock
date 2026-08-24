@@ -1,0 +1,92 @@
+
+#tab-auto-lock-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(10, 12, 16, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+#tab-auto-lock-overlay.active {
+  display: flex !important;
+}
+
+#tab-auto-lock-overlay .tal-card {
+  width: min(420px, calc(100vw - 40px)) !important;
+  padding: 34px !important;
+  border-radius: 20px !important;
+  background: #17191f !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 20px 70px rgba(0,0,0,.55) !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+
+#tab-auto-lock-overlay .tal-icon {
+  font-size: 44px !important;
+  margin-bottom: 12px !important;
+}
+
+#tab-auto-lock-overlay h1 {
+  margin: 0 0 10px !important;
+  font-size: 28px !important;
+  color: #fff !important;
+}
+
+#tab-auto-lock-overlay p {
+  margin: 0 0 22px !important;
+  color: #c8ccd6 !important;
+  line-height: 1.45 !important;
+}
+
+#tab-auto-lock-overlay input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 13px 14px !important;
+  margin-bottom: 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #444b59 !important;
+  background: #0f1115 !important;
+  color: white !important;
+  font-size: 16px !important;
+  outline: none !important;
+}
+
+#tab-auto-lock-overlay button {
+  width: 100% !important;
+  padding: 13px 14px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  background: #fff !important;
+  color: #111 !important;
+}
+
+#tab-auto-lock-overlay button:disabled {
+  opacity: .7 !important;
+  cursor: default !important;
+}
+
+#tab-auto-lock-overlay .tal-error {
+  min-height: 20px !important;
+  margin-top: 12px !important;
+  color: #ff8a8a !important;
+  font-size: 13px !important;
+}
+
+#tab-auto-lock-overlay small {
+  display: block !important;
+  margin-top: 14px !important;
+  color: #8e95a3 !important;
+}
+
+html.tal-locked,
+html.tal-locked body {
+  overflow: hidden !important;
+}

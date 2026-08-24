@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Tab Auto Lock"
+  },
+  "extDescription": {
+    "message": "Automatically protect tabs after inactivity with a password."
+  }
+}

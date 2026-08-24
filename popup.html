@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tab Auto Lock</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main>
+    <div class="languageBar">
+      <span data-i18n="language">Idioma</span>
+      <select id="languageSelect" aria-label="Idioma">
+        <option value="pt_BR">Português (Brasil)</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <section id="setupView" class="view hidden">
+      <div class="centerIcon">🔐</div>
+      <h1 data-i18n="firstAccess">Primeiro acesso</h1>
+      <p class="muted" data-i18n="createMasterPassword">Crie a senha principal da extensão.</p>
+
+      <label for="setupPassword" data-i18n="newPassword">Nova senha</label>
+      <input id="setupPassword" type="password" autocomplete="new-password"
+             data-i18n-placeholder="minimumFour" placeholder="Mínimo de 4 caracteres" />
+
+      <label for="setupPassword2" data-i18n="confirmPassword">Confirmar senha</label>
+      <input id="setupPassword2" type="password" autocomplete="new-password"
+             data-i18n-placeholder="typeAgain" placeholder="Digite novamente" />
+
+      <button id="createPassword" class="primary full" data-i18n="createPassword">Criar senha</button>
+      <div id="setupStatus" class="status"></div>
+    </section>
+
+    <section id="loginView" class="view hidden">
+      <div class="centerIcon">🔒</div>
+      <h1 data-i18n="extensionLocked">Extensão bloqueada</h1>
+      <p class="muted" data-i18n="enterToAccess">Digite sua senha para acessar as configurações.</p>
+
+      <label for="loginPassword" data-i18n="password">Senha</label>
+      <input id="loginPassword" type="password" autocomplete="current-password"
+             data-i18n-placeholder="enterPassword" placeholder="Digite sua senha" />
+      <button id="unlockExtension" class="primary full" data-i18n="enter">Entrar</button>
+      <div id="loginStatus" class="status"></div>
+    </section>
+
+    <section id="mainView" class="view hidden">
+      <div class="header">
+        <div>
+          <h1>Tab Auto Lock</h1>
+          <p data-i18n="chooseTabAndTime">Escolha a aba e o tempo.</p>
+        </div>
+        <button id="lockExtension" class="iconBtn" data-i18n-title="lockExtension" title="Bloquear extensão">🔒</button>
+      </div>
+
+      <div class="allTabsPanel">
+        <div>
+          <strong data-i18n="blockAllTabs">Bloquear todas as abas</strong>
+          <small data-i18n="blockAllHint">Inclui novas abas abertas depois.</small>
+        </div>
+
+        <div class="toggleArea">
+          <span id="allTabsState" class="toggleState" data-i18n="no">Não</span>
+          <label class="switch">
+            <input id="protectAllToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div id="individualTabArea">
+        <label for="tabSelect" data-i18n="tabToProtect">Aba para proteger</label>
+        <select id="tabSelect"></select>
+      </div>
+
+      <label for="minutes" data-i18n="lockAfter">Bloquear após</label>
+      <div class="timeRow">
+        <input id="minutes" type="number" min="1" max="1440" value="10" />
+        <span data-i18n="minutesWithoutInteraction">minutos sem interação</span>
+      </div>
+
+      <label for="pin" data-i18n="tabUnlockPassword">Senha para desbloquear a aba</label>
+      <input id="pin" type="password" autocomplete="new-password"
+             data-i18n-placeholder="canUseSamePassword" placeholder="Pode usar a mesma senha" />
+
+      <div class="buttons">
+        <button id="protect" class="primary">Proteger aba</button>
+        <button id="lockNow" data-i18n="lockNow">Bloquear agora</button>
+        <button id="unprotect" class="danger">Remover proteção</button>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <section class="protectedSection">
+        <h2 data-i18n="protectedTabs">Abas protegidas</h2>
+        <div id="protectedList" class="list"></div>
+      </section>
+
+      <section class="passwordSection">
+        <h2 data-i18n="extensionPassword">Senha da extensão</h2>
+        <input id="newAdminPassword" type="password" autocomplete="new-password"
+               data-i18n-placeholder="newPassword" placeholder="Nova senha" />
+        <input id="newAdminPassword2" type="password" autocomplete="new-password"
+               data-i18n-placeholder="confirmNewPassword" placeholder="Confirmar nova senha" />
+        <button id="changeAdminPassword" data-i18n="changeExtensionPassword">Alterar senha da extensão</button>
+        <div id="passwordStatus" class="status"></div>
+      </section>
+
+      <p class="note" data-i18n="internalPagesNote">
+        Páginas internas como chrome:// e opera:// não podem ser protegidas.
+      </p>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

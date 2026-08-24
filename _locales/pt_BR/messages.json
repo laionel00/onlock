@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Bloqueio de Abas"
+  },
+  "extDescription": {
+    "message": "Proteja abas automaticamente por inatividade com senha."
+  }
+}
